@@ -1,0 +1,405 @@
+
+<style>
+  h2.sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0); }
+  * { box-sizing:border-box; }
+  body { margin:0; }
+  .root { padding:1rem 0; font-size:14px; color:var(--color-text-primary); }
+  .phase-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; cursor:pointer; user-select:none; }
+  .phase-badge { font-size:11px; font-weight:500; padding:3px 10px; border-radius:999px; }
+  .phase-title { font-size:15px; font-weight:500; }
+  .phase-toggle { margin-left:auto; font-size:18px; color:var(--color-text-secondary); transition:transform .25s; }
+  .phase-toggle.open { transform:rotate(180deg); }
+  .phase-block { border:0.5px solid var(--color-border-tertiary); border-radius:var(--border-radius-lg); margin-bottom:14px; overflow:hidden; }
+  .phase-top { padding:14px 16px 10px; }
+  .phase-body { display:none; border-top:0.5px solid var(--color-border-tertiary); padding:12px 16px 14px; }
+  .phase-body.open { display:block; }
+  .playlist-row { display:flex; align-items:flex-start; gap:10px; padding:7px 0; border-bottom:0.5px solid var(--color-border-tertiary); }
+  .playlist-row:last-child { border-bottom:none; }
+  .pl-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px; }
+  .pl-info { flex:1; }
+  .pl-name { font-size:13px; font-weight:500; color:var(--color-text-primary); }
+  .pl-desc { font-size:12px; color:var(--color-text-secondary); margin-top:1px; }
+  .pl-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .tag { font-size:10px; padding:2px 7px; border-radius:999px; font-weight:500; }
+  .pl-link { flex-shrink:0; }
+  .pl-link a { font-size:11px; padding:4px 10px; border:0.5px solid var(--color-border-secondary); border-radius:6px; color:var(--color-text-secondary); text-decoration:none; display:inline-block; }
+  .pl-link a:hover { background:var(--color-background-secondary); }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; font-size:12px; }
+  .legend-item { display:flex; align-items:center; gap:5px; }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+  .est { font-size:11px; color:var(--color-text-tertiary); margin-left:4px; }
+  .project-callout { background:var(--color-background-secondary); border-radius:var(--border-radius-md); padding:10px 12px; margin-top:8px; font-size:12px; color:var(--color-text-secondary); border-left:3px solid #1D9E75; }
+</style>
+
+<div class="root">
+  <h2 class="sr-only">Krish Naik YouTube Playlist Roadmap: Beginner to Expert in ML, DL, and AI Engineering</h2>
+
+  <div style="margin-bottom:14px;">
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#534AB7"></div> Foundation</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1D9E75"></div> Core ML/DL</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#D85A30"></div> Applied & Projects</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3B8BD4"></div> Generative AI</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#BA7517"></div> Agentic AI</div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block">
+    <div class="phase-top phase-header" onclick="toggle(this)">
+      <div class="phase-badge" style="background:#EEEDFE;color:#534AB7;">Phase 1</div>
+      <div class="phase-title">Foundation — Python, Math & Stats</div>
+      <div class="est">~6–8 weeks</div>
+      <div class="phase-toggle">⌄</div>
+    </div>
+    <div class="phase-body">
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#EEEDFE;">🐍</div>
+        <div class="pl-info">
+          <div class="pl-name">Complete Python Playlist (English)</div>
+          <div class="pl-desc">Python basics → data structures → OOP → NumPy, Pandas, Matplotlib</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#EEEDFE;color:#3C3489;">Must-do first</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=bPrmA1SEN2k&list=PLZoTAELRMXVNUL99R4bDlVYsncUNvwUBB" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#EEEDFE;">📊</div>
+        <div class="pl-info">
+          <div class="pl-name">Complete Statistics — Detailed Playlist (English)</div>
+          <div class="pl-desc">Probability, distributions, hypothesis testing, inferential stats for ML</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#EEEDFE;color:#3C3489;">Core math</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=zRUliXuwJCQ&list=PLZoTAELRMXVMhVyr3Ri9IQ-t5QPBtxzJO" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#EEEDFE;">🗄️</div>
+        <div class="pl-info">
+          <div class="pl-name">Complete SQL (English)</div>
+          <div class="pl-desc">MySQL fundamentals, queries, joins — essential for data roles</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#EEEDFE;color:#3C3489;">Data skills</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=us1XyayQ6fU&list=PLZoTAELRMXVNMRWlVf0bDDSxNEn38u9Cl" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#EEEDFE;">🔧</div>
+        <div class="pl-info">
+          <div class="pl-name">Git and GitHub Tutorials (English)</div>
+          <div class="pl-desc">Version control, branching, collaboration — essential for every project</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#EEEDFE;color:#3C3489;">Dev tool</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=GW7B6vwktPA&list=PLZoTAELRMXVOSsBerFZKsdCaA4RYr4RGW" target="_blank">Watch ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block">
+    <div class="phase-top phase-header" onclick="toggle(this)">
+      <div class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Phase 2</div>
+      <div class="phase-title">Core Machine Learning</div>
+      <div class="est">~6–8 weeks</div>
+      <div class="phase-toggle">⌄</div>
+    </div>
+    <div class="phase-body">
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E1F5EE;">📐</div>
+        <div class="pl-info">
+          <div class="pl-name">EDA + Feature Engineering + Feature Selection</div>
+          <div class="pl-desc">Handling missing data, encoding, scaling, outlier detection, selection techniques</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E1F5EE;color:#085041;">Pre-ML must</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=6WDFfaYtN6s&list=PLZoTAELRMXVPwYGE2PXD3x0bfKnR0cJjN" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E1F5EE;">🤖</div>
+        <div class="pl-info">
+          <div class="pl-name">Complete Machine Learning Playlist (Detailed)</div>
+          <div class="pl-desc">Linear/Logistic Regression, Decision Trees, SVM, KNN, clustering, ensemble methods, model evaluation</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E1F5EE;color:#085041;">Main ML course</span>
+            <span class="tag" style="background:#E1F5EE;color:#085041;">Most comprehensive</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=bPrmA1SEN2k&list=PLZoTAELRMXVPBTrWtJkn3wWQxZkmTXGwe" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E1F5EE;">⚡</div>
+        <div class="pl-info">
+          <div class="pl-name">Machine Learning — "In a Week" Live Playlist</div>
+          <div class="pl-desc">Condensed rapid-fire ML review, great for revision after detailed playlist</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E1F5EE;color:#085041;">Revision</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=z8sxaUw_f-M&list=PLZoTAELRMXVPjaAzURB77Kz0YXxj65tYz" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="project-callout">🏗️ <b>First project:</b> Build the <a href="https://www.youtube.com/watch?v=Rv6UFGNmNZg" target="_blank">Student Performance Prediction end-to-end ML project</a> — your first real pipeline with EDA, model training, and Flask deployment.</div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block">
+    <div class="phase-top phase-header" onclick="toggle(this)">
+      <div class="phase-badge" style="background:#E1F5EE;color:#0F6E56;">Phase 3</div>
+      <div class="phase-title">Deep Learning & NLP</div>
+      <div class="est">~8–10 weeks</div>
+      <div class="phase-toggle">⌄</div>
+    </div>
+    <div class="phase-body">
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E1F5EE;">🧠</div>
+        <div class="pl-info">
+          <div class="pl-name">Complete Deep Learning + NLP Playlist (English)</div>
+          <div class="pl-desc">ANN, CNN, RNN, LSTM, GRU, Transformers, BERT, word embeddings — theory + code</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E1F5EE;color:#085041;">Core DL course</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=YFNKnUhm_-s&list=PLZoTAELRMXVPGU70ZGsckrMdr0FteeRUi" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E1F5EE;">💬</div>
+        <div class="pl-info">
+          <div class="pl-name">Complete NLP Live Playlist (English)</div>
+          <div class="pl-desc">Text preprocessing, TF-IDF, NLTK, SpaCy, sentiment analysis, named entity recognition</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E1F5EE;color:#085041;">NLP focus</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=w3coRFpyddQ&list=PLZoTAELRMXVNNrHSKv36Lr3_156yCo6Nn" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E1F5EE;">📡</div>
+        <div class="pl-info">
+          <div class="pl-name">Flask Framework Playlist (Deployment)</div>
+          <div class="pl-desc">Build REST APIs and deploy ML models using Flask — bridge between model and product</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E1F5EE;color:#085041;">Deployment</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=4L_xAWDRs7w&list=PLZoTAELRMXVPBaLN3e-uoVRR9hlRFRfUc" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="project-callout">🏗️ <b>Projects:</b> <a href="https://www.youtube.com/watch?v=p7V4Aa7qEpw" target="_blank">NLP Text Summarization with MLOps & Deployment</a> · <a href="https://www.youtube.com/watch?v=p1bfK8ZJgkE" target="_blank">Chicken Disease Classification (DL + DVC)</a></div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-block">
+    <div class="phase-top phase-header" onclick="toggle(this)">
+      <div class="phase-badge" style="background:#FAECE7;color:#993C1D;">Phase 4</div>
+      <div class="phase-title">MLOps & Production Engineering</div>
+      <div class="est">~4–6 weeks</div>
+      <div class="phase-toggle">⌄</div>
+    </div>
+    <div class="phase-body">
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAECE7;">🐳</div>
+        <div class="pl-info">
+          <div class="pl-name">Docker — One Shot (English)</div>
+          <div class="pl-desc">Containerisation, images, volumes, docker-compose — mandatory for ML deployment</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAECE7;color:#4A1B0C;">Infrastructure</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=8vmKtS8W7IQ" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAECE7;">📈</div>
+        <div class="pl-info">
+          <div class="pl-name">MLflow + Dagshub (Experiment Tracking)</div>
+          <div class="pl-desc">Track experiments, model versioning, registry — industry standard tool</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAECE7;color:#4A1B0C;">MLOps</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=qdcHHrsXA48" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAECE7;">☁️</div>
+        <div class="pl-info">
+          <div class="pl-name">AWS SageMaker Detailed Playlist</div>
+          <div class="pl-desc">Training, deploying, and monitoring ML models at scale on AWS cloud</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAECE7;color:#4A1B0C;">Cloud ML</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=LkR3GNDB0HI&list=PLZoTAELRMXVONh5mHrXowH6-dgyWoC_Ew" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAECE7;">🔍</div>
+        <div class="pl-info">
+          <div class="pl-name">End-to-End ML Projects Playlist</div>
+          <div class="pl-desc">Full lifecycle projects with CI/CD, GitHub Actions, Docker, and cloud deployment</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAECE7;color:#4A1B0C;">Portfolio builder</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=S_F_c9e2bz4&list=PLZoTAELRMXVPS-dOaVbAux22vzqdgoGhG" target="_blank">Watch ↗</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase-block">
+    <div class="phase-top phase-header" onclick="toggle(this)">
+      <div class="phase-badge" style="background:#E6F1FB;color:#185FA5;">Phase 5</div>
+      <div class="phase-title">Generative AI — LLMs, RAG & Frameworks</div>
+      <div class="est">~8–10 weeks</div>
+      <div class="phase-toggle">⌄</div>
+    </div>
+    <div class="phase-body">
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E6F1FB;">🔗</div>
+        <div class="pl-info">
+          <div class="pl-name">LangChain Playlist</div>
+          <div class="pl-desc">Chains, agents, memory, tools — the core LLM application framework</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">GenAI framework</span>
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">Start here</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=4O1rs7mrNDo&list=PLZoTAELRMXVORE4VF7WQ_fAl0L1Gljtar" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E6F1FB;">📚</div>
+        <div class="pl-info">
+          <div class="pl-name">LlamaIndex Playlist</div>
+          <div class="pl-desc">Document indexing, RAG pipelines, querying multiple PDFs with LLMs</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">RAG</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=1eym7BTnuNg&list=PLZoTAELRMXVNOWh1SDXt5NFujQMOt-CWy" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E6F1FB;">💎</div>
+        <div class="pl-info">
+          <div class="pl-name">Google Gemini Playlist</div>
+          <div class="pl-desc">Gemini Pro API, multimodal apps — YouTube summarizer, invoice extractor, ATS tracker</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">Multimodal</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=it0l6lx3qI0&list=PLZoTAELRMXVNbDmGZlcgCA3a8mRQp5axb" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E6F1FB;">☁️</div>
+        <div class="pl-info">
+          <div class="pl-name">AWS Bedrock Playlist</div>
+          <div class="pl-desc">Deploy LLMs using AWS Bedrock, build enterprise-grade RAG apps with LangChain</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">Cloud GenAI</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=2maPaQutcWs&list=PLZoTAELRMXVP8-wzKPtrRST3jNCprvMZj" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E6F1FB;">🔬</div>
+        <div class="pl-info">
+          <div class="pl-name">LLM Fine-Tuning Playlist</div>
+          <div class="pl-desc">Fine-tune LLaMA 2 with LoRA & QLoRA on custom datasets — parameter-efficient tuning</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">Advanced</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=Vg3dS-NLUT4&list=PLZoTAELRMXVN9VbAx5I2VvloTtYmlApe3" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#E6F1FB;">🤖</div>
+        <div class="pl-info">
+          <div class="pl-name">OpenAI API Playlist</div>
+          <div class="pl-desc">GPT-4, embeddings, function calling, vector databases with OpenAI</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#E6F1FB;color:#0C447C;">API usage</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=CbpsDMwFG2g&list=PLZoTAELRMXVMTWGW9iS45ZTcMsntos6VO" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="project-callout">🏗️ <b>Key projects:</b> <a href="https://www.youtube.com/watch?v=0LE5XrxGvbo" target="_blank">Advanced RAG App with AWS Bedrock</a> · <a href="https://www.youtube.com/watch?v=zxo3T4aQj6Q" target="_blank">PDF Q&A with Langchain + Cassandra</a> · <a href="https://www.youtube.com/watch?v=wFdFLWc-W4k" target="_blank">Text-to-SQL with Gemini</a></div>
+    </div>
+  </div>
+
+  <!-- PHASE 6 -->
+  <div class="phase-block">
+    <div class="phase-top phase-header" onclick="toggle(this)">
+      <div class="phase-badge" style="background:#FAEEDA;color:#854F0B;">Phase 6</div>
+      <div class="phase-title">Agentic AI — Expert Level</div>
+      <div class="est">~6–8 weeks</div>
+      <div class="phase-toggle">⌄</div>
+    </div>
+    <div class="phase-body">
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAEEDA;">🕸️</div>
+        <div class="pl-info">
+          <div class="pl-name">LangGraph Playlist</div>
+          <div class="pl-desc">Stateful agent workflows, graph-based orchestration — next level beyond LangChain</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAEEDA;color:#412402;">Agentic</span>
+            <span class="tag" style="background:#FAEEDA;color:#412402;">2025 must-know</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://www.youtube.com/watch?v=4O1rs7mrNDo&list=PLZoTAELRMXVORE4VF7WQ_fAl0L1Gljtar" target="_blank">Watch ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAEEDA;">👥</div>
+        <div class="pl-info">
+          <div class="pl-name">CrewAI Playlist</div>
+          <div class="pl-desc">Multi-agent systems, role-based agents, team orchestration for complex tasks</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAEEDA;color:#412402;">Multi-agent</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://github.com/krishnaik06/Roadmap-To-Learn-Agentic-AI" target="_blank">See roadmap ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAEEDA;">🌿</div>
+        <div class="pl-info">
+          <div class="pl-name">Agno / Phidata Framework</div>
+          <div class="pl-desc">Lightweight agent framework with built-in tools, memory, and storage</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAEEDA;color:#412402;">Agentic</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://github.com/krishnaik06/Roadmap-To-Learn-Agentic-AI" target="_blank">See roadmap ↗</a></div>
+      </div>
+      <div class="playlist-row">
+        <div class="pl-icon" style="background:#FAEEDA;">🔌</div>
+        <div class="pl-info">
+          <div class="pl-name">MCP (Model Context Protocol)</div>
+          <div class="pl-desc">Connect agents to external tools and services — the emerging standard for AI tool use in 2025–26</div>
+          <div class="pl-tags">
+            <span class="tag" style="background:#FAEEDA;color:#412402;">Cutting edge</span>
+            <span class="tag" style="background:#FAEEDA;color:#412402;">2025–26</span>
+          </div>
+        </div>
+        <div class="pl-link"><a href="https://github.com/krishnaik06/Roadmap-To-Learn-Agentic-AI" target="_blank">See roadmap ↗</a></div>
+      </div>
+      <div class="project-callout">🏗️ <b>Capstone:</b> Build a multi-agent system with LangGraph + CrewAI that uses MCP tools, RAG memory, and deploys on AWS — the full expert-level stack.</div>
+    </div>
+  </div>
+
+  <div style="padding:10px 14px; background:var(--color-background-secondary); border-radius:var(--border-radius-md); font-size:12px; color:var(--color-text-secondary); margin-top:4px; border:0.5px solid var(--color-border-tertiary);">
+    💡 All materials + GitHub repos → <a href="https://github.com/krishnaik06/The-Grand-Complete-Data-Science-Materials" target="_blank" style="color:var(--color-text-info);">Grand Complete Data Science Materials</a> · 
+    <a href="https://github.com/krishnaik06/Roadmap-To-Learn-Agentic-AI" target="_blank" style="color:var(--color-text-info);">Agentic AI Roadmap</a>
+  </div>
+</div>
+
+<script>
+function toggle(header) {
+  const body = header.closest('.phase-block').querySelector('.phase-body');
+  const arrow = header.querySelector('.phase-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+</script>
